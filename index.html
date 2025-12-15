@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DGL Schedule Matrix</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="manifest" href="/manifest.json">
+    
+    <meta name="theme-color" content="#007bff"> 
+
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+</head>
+<body>
+    <div class="calendar-app">
+        <h1>Masonic Scheduling Matrix (2025-2030)</h1>
+
+        <div class="legend-container" id="legend-container">
+            </div>
+
+        <div class="filter-controls">
+            <h3>Filter Schedule:</h3>
+            <div class="filter-group">
+                <label for="hostGroupFilter">Host Group:</label>
+                <select id="hostGroupFilter">
+                    </select>
+            </div>
+            <div class="filter-group">
+                <label for="locationFilter">Location:</label>
+                <select id="locationFilter">
+                    </select>
+            </div>
+        </div>
+
+        <div class="calendar-header">
+            <button id="prev-btn">◀ Previous</button>
+            <h2 id="month-year"></h2>
+            <button id="next-btn">Next ▶</button>
+        </div>
+
+        <div class="matrix-container">
+            <table class="scheduling-matrix" id="scheduling-matrix">
+                </table>
+        </div>
+
+        <div id="access-gate">
+            <h3>Admin Access Required</h3>
+            <form id="access-form">
+                <div class="form-group">
+                    <label for="admin-password">Enter Admin Key:</label>
+                    <input type="password" id="admin-password" required>
+                </div>
+                <button type="submit" id="unlock-btn">Unlock Admin Tools</button>
+                <div class="message-area" id="access-message"></div>
+            </form>
+        </div>
+
+        <div id="event-form-wrapper" class="event-form-container hidden">
+            <h3>Manually Add New Event</h3>
+            <form id="add-event-form">
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="eventName">Event Name</label>
+                        <input type="text" id="eventName" placeholder="e.g. Installation Meeting" required>
+                    </div>
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="eventDate">Date</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Time</label>
+                        <input type="time" id="eventTime" required>
+                    </div>
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="eventLocation">Location</label>
+                        <select id="eventLocation" required>
+                            </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventHostGroup">Host Group</label>
+                        <select id="eventHostGroup" required>
+                            </select>
+                    </div>
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group" style="width: 100%;">
+                        <label for="individualHost">Specific Host</label>
+                        <select id="individualHost" disabled required>
+                            <option value="">-- Select Host Group First --</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" id="submit-btn">Add Event to Matrix</button>
+                <div class="message-area" id="message-area"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
